@@ -1017,8 +1017,15 @@
     </div>
   </div>
 
+  <!-- ADD TOGGLE BUTTON -->
+  <div style="display:flex; justify-content:center; margin-bottom:20px;">
+    <button class="btn btn-primary" type="button" onclick="toggleAddForm()" id="toggleFormBtn" style="max-width:280px;">
+      ➕ إضافة سيارة جديدة
+    </button>
+  </div>
+
   <!-- ADD FORM -->
-  <div class="form-card">
+  <div class="form-card" id="addFormCard" style="display:none;">
     <div class="form-card-header">
       <div class="icon-badge">➕</div>
       <div>
@@ -1037,25 +1044,25 @@
 
       <!-- COLOR -->
       <div class="form-group">
-        <label>🎨 لون السيارة <span class="req">*</span></label>
+        <label>🎨 لون السيارة <span class="opt">اختياري</span></label>
         <select id="carColor">
           <option value="">-- اختر اللون --</option>
-          <option value="أبيض"    data-color="#ffffff">أبيض</option>
-          <option value="أسود"    data-color="#1a1a1a">أسود</option>
-          <option value="رمادي"   data-color="#808080">رمادي</option>
-          <option value="فضي"     data-color="#c0c0c0">فضي</option>
-          <option value="أحمر"    data-color="#dc2626">أحمر</option>
-          <option value="أزرق"    data-color="#2563eb">أزرق</option>
+          <option value="أبيض" data-color="#ffffff">أبيض</option>
+          <option value="أسود" data-color="#1a1a1a">أسود</option>
+          <option value="رمادي" data-color="#808080">رمادي</option>
+          <option value="فضي" data-color="#c0c0c0">فضي</option>
+          <option value="أحمر" data-color="#dc2626">أحمر</option>
+          <option value="أزرق" data-color="#2563eb">أزرق</option>
           <option value="أزرق سماوي" data-color="#0ea5e9">أزرق سماوي</option>
-          <option value="أخضر"    data-color="#16a34a">أخضر</option>
-          <option value="بيج"     data-color="#d4b483">بيج</option>
-          <option value="بني"     data-color="#92400e">بني</option>
-          <option value="ذهبي"    data-color="#f59e0b">ذهبي</option>
+          <option value="أخضر" data-color="#16a34a">أخضر</option>
+          <option value="بيج" data-color="#d4b483">بيج</option>
+          <option value="بني" data-color="#92400e">بني</option>
+          <option value="ذهبي" data-color="#f59e0b">ذهبي</option>
           <option value="برتقالي" data-color="#f97316">برتقالي</option>
-          <option value="زيتي"    data-color="#4d7c0f">زيتي</option>
-          <option value="كحلي"    data-color="#1e3a5f">كحلي</option>
-          <option value="بنفسجي"  data-color="#7c3aed">بنفسجي</option>
-          <option value="وردي"    data-color="#ec4899">وردي</option>
+          <option value="زيتي" data-color="#4d7c0f">زيتي</option>
+          <option value="كحلي" data-color="#1e3a5f">كحلي</option>
+          <option value="بنفسجي" data-color="#7c3aed">بنفسجي</option>
+          <option value="وردي" data-color="#ec4899">وردي</option>
         </select>
       </div>
 
@@ -1096,7 +1103,7 @@
       <!-- MODEL -->
       <div class="form-group">
         <label>📅 موديل السيارة <span class="opt">اختياري</span></label>
-        <input type="number" id="carModel" placeholder="مثال: 2024" min="1980" max="2030" />
+        <input type="text" id="carModel" placeholder="مثال: 2024" maxlength="4" inputmode="numeric" oninput="handleNumericInput(this)" />
       </div>
 
       <!-- PLATE -->
@@ -1141,7 +1148,8 @@
                 class="plate-number-input"
                 placeholder="1234"
                 maxlength="4"
-                oninput="this.value=this.value.replace(/[^0-9]/g,''); updatePlatePreview()"
+                inputmode="numeric"
+                oninput="handleNumericInput(this); updatePlatePreview()"
               />
             </div>
             <div class="plate-hint">
@@ -1234,25 +1242,25 @@
         </div>
 
         <div class="form-group">
-          <label>🎨 لون السيارة <span class="req">*</span></label>
+          <label>🎨 لون السيارة <span class="opt">اختياري</span></label>
           <select id="editColor">
             <option value="">-- اختر اللون --</option>
-            <option value="أبيض"    data-color="#ffffff">أبيض</option>
-            <option value="أسود"    data-color="#1a1a1a">أسود</option>
-            <option value="رمادي"   data-color="#808080">رمادي</option>
-            <option value="فضي"     data-color="#c0c0c0">فضي</option>
-            <option value="أحمر"    data-color="#dc2626">أحمر</option>
-            <option value="أزرق"    data-color="#2563eb">أزرق</option>
+            <option value="أبيض" data-color="#ffffff">أبيض</option>
+            <option value="أسود" data-color="#1a1a1a">أسود</option>
+            <option value="رمادي" data-color="#808080">رمادي</option>
+            <option value="فضي" data-color="#c0c0c0">فضي</option>
+            <option value="أحمر" data-color="#dc2626">أحمر</option>
+            <option value="أزرق" data-color="#2563eb">أزرق</option>
             <option value="أزرق سماوي" data-color="#0ea5e9">أزرق سماوي</option>
-            <option value="أخضر"    data-color="#16a34a">أخضر</option>
-            <option value="بيج"     data-color="#d4b483">بيج</option>
-            <option value="بني"     data-color="#92400e">بني</option>
-            <option value="ذهبي"    data-color="#f59e0b">ذهبي</option>
+            <option value="أخضر" data-color="#16a34a">أخضر</option>
+            <option value="بيج" data-color="#d4b483">بيج</option>
+            <option value="بني" data-color="#92400e">بني</option>
+            <option value="ذهبي" data-color="#f59e0b">ذهبي</option>
             <option value="برتقالي" data-color="#f97316">برتقالي</option>
-            <option value="زيتي"    data-color="#4d7c0f">زيتي</option>
-            <option value="كحلي"    data-color="#1e3a5f">كحلي</option>
-            <option value="بنفسجي"  data-color="#7c3aed">بنفسجي</option>
-            <option value="وردي"    data-color="#ec4899">وردي</option>
+            <option value="زيتي" data-color="#4d7c0f">زيتي</option>
+            <option value="كحلي" data-color="#1e3a5f">كحلي</option>
+            <option value="بنفسجي" data-color="#7c3aed">بنفسجي</option>
+            <option value="وردي" data-color="#ec4899">وردي</option>
           </select>
         </div>
 
@@ -1274,7 +1282,7 @@
 
         <div class="form-group">
           <label>📅 الموديل <span class="opt">اختياري</span></label>
-          <input type="number" id="editModel" placeholder="مثال: 2024" min="1980" max="2030" />
+          <input type="text" id="editModel" placeholder="مثال: 2024" maxlength="4" inputmode="numeric" oninput="handleNumericInput(this)" />
         </div>
 
         <div class="form-group" style="grid-column:1/-1;">
@@ -1316,7 +1324,8 @@
               class="plate-number-input"
               placeholder="1234"
               maxlength="4"
-              oninput="this.value=this.value.replace(/[^0-9]/g,''); updateEditPreview()"
+              inputmode="numeric"
+              oninput="handleNumericInput(this); updateEditPreview()"
             />
           </div>
           <div style="margin-top:12px">
@@ -1365,6 +1374,20 @@
 <div class="toast-container" id="toastContainer"></div>
 
 <script>
+  // ===== تحويل الأرقام العربية/الهندية إلى أرقام إنجليزية =====
+  function convertToEnglishNums(str) {
+    return String(str)
+      .replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 0x0660))
+      .replace(/[۰-۹]/g, d => String(d.charCodeAt(0) - 0x06F0));
+  }
+  function handleNumericInput(input) {
+    const converted = convertToEnglishNums(input.value).replace(/[^0-9]/g, '');
+    if (input.value !== converted) {
+      input.value = converted;
+    }
+  }
+  // ===========================================================
+
   // ==============================
   // DATA STORE
   // ==============================
@@ -1381,6 +1404,32 @@
     'بني': '#92400e', 'ذهبي': '#f59e0b', 'برتقالي': '#f97316',
     'زيتي': '#4d7c0f', 'كحلي': '#1e3a5f', 'بنفسجي': '#7c3aed', 'وردي': '#ec4899'
   };
+
+  // ==============================
+  // TOGGLE ADD FORM
+  // ==============================
+  function toggleAddForm(forceOpen = null) {
+    const formCard = document.getElementById('addFormCard');
+    const btn = document.getElementById('toggleFormBtn');
+
+    const isHidden = formCard.style.display === 'none';
+
+    let shouldOpen;
+    if (forceOpen === null) {
+      shouldOpen = isHidden;
+    } else {
+      shouldOpen = forceOpen;
+    }
+
+    if (shouldOpen) {
+      formCard.style.display = 'block';
+      btn.innerHTML = '➖ إغلاق نموذج الإضافة';
+      formCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      formCard.style.display = 'none';
+      btn.innerHTML = '➕ إضافة سيارة جديدة';
+    }
+  }
 
   // ==============================
   // PLATE PREVIEW
@@ -1427,7 +1476,6 @@
     if (!name)  { showToast('⚠️ يرجى إدخال اسم صاحب السيارة', 'error'); return; }
     if (!l1 || !l2 || !l3) { showToast('⚠️ يرجى اختيار الحروف الثلاثة للوحة', 'error'); return; }
     if (!num || num.length < 1 || num.length > 4) { showToast('⚠️ يرجى إدخال رقم اللوحة (١-٤ أرقام)', 'error'); return; }
-    if (!color) { showToast('⚠️ يرجى اختيار لون السيارة', 'error'); return; }
 
     const record = {
       name, letters: [l1, l2, l3], number: num,
@@ -1455,6 +1503,7 @@
     resetForm();
     renderTable();
     updateStats();
+    toggleAddForm(false);
   }
 
   function resetForm() {
@@ -1507,8 +1556,17 @@
       tbody.innerHTML = filtered.map((c, i) => {
         const realIdx = cars.indexOf(c);
         const clr = colorMap[c.color] || '#888';
-        const isDark = isColorDark(clr);
         const initial = c.name.charAt(0);
+
+        const colorHtml = c.color
+          ? `
+            <div class="color-dot-wrapper">
+              <span class="color-dot" style="background:${clr}"></span>
+              <span>${c.color}</span>
+            </div>
+          `
+          : '<span style="color:#94a3b8">—</span>';
+
         return `
           <tr>
             <td class="row-num">${i + 1}</td>
@@ -1527,16 +1585,11 @@
             </td>
             <td>${c.type || '<span style="color:#94a3b8">—</span>'}</td>
             <td>${c.model || '<span style="color:#94a3b8">—</span>'}</td>
-            <td>
-              <div class="color-dot-wrapper">
-                <span class="color-dot" style="background:${clr}"></span>
-                <span>${c.color}</span>
-              </div>
-            </td>
+            <td>${colorHtml}</td>
             <td>
               <div class="action-btns">
                 <button class="btn-icon btn-edit" onclick="openEdit(${realIdx})" title="تعديل">✏️</button>
-                <button class="btn-icon btn-del"  onclick="openDelete(${realIdx})" title="حذف">🗑️</button>
+                <button class="btn-icon btn-del" onclick="openDelete(${realIdx})" title="حذف">🗑️</button>
               </div>
             </td>
           </tr>
@@ -1566,7 +1619,7 @@
     document.getElementById('editNum').value   = c.number;
     document.getElementById('editType').value  = c.type || '';
     document.getElementById('editModel').value = c.model || '';
-    document.getElementById('editColor').value = c.color;
+    document.getElementById('editColor').value = c.color || '';
 
     updateEditPreview();
     document.getElementById('editModal').classList.add('active');
@@ -1589,7 +1642,6 @@
     if (!name)  { showToast('⚠️ يرجى إدخال الاسم', 'error'); return; }
     if (!l1 || !l2 || !l3) { showToast('⚠️ يرجى اختيار الحروف الثلاثة', 'error'); return; }
     if (!num)   { showToast('⚠️ يرجى إدخال رقم اللوحة', 'error'); return; }
-    if (!color) { showToast('⚠️ يرجى اختيار اللون', 'error'); return; }
 
     cars[editIndex] = {
       ...cars[editIndex],
@@ -1678,6 +1730,7 @@
   // ==============================
   renderTable();
   updateStats();
+  updatePlatePreview();
 </script>
 </body>
 </html>
